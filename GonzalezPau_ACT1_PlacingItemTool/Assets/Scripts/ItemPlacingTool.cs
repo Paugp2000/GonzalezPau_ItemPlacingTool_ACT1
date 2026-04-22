@@ -110,8 +110,7 @@ public class ItemPlacingTool : EditorWindow
     {
         if (!activePrefab) return;
 
-        GameObject newInstance = (GameObject)PrefabUtility.InstantiatePrefab(activePrefab, parentObject);
-        newInstance.transform.position = position;
+        GameObject newInstance = Instantiate(activePrefab ,position, Quaternion.identity);
         newInstance.transform.rotation = Quaternion.LookRotation(Vector3.up, GetSurfaceNormal(position));
 
         spawnedObjects.Add(newInstance);
@@ -162,6 +161,6 @@ public class ItemPlacingTool : EditorWindow
 
     void OnDestroy()
     {
-        ClearAllSpawned();
+        
     }
 }
