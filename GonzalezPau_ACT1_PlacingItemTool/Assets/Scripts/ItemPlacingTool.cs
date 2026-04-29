@@ -110,7 +110,7 @@ public class ItemPlacingTool : EditorWindow
     {
         if (!activePrefab) return;
 
-        GameObject newInstance = Instantiate(activePrefab ,position, Quaternion.identity);
+        GameObject newInstance = Instantiate(activePrefab ,position, Quaternion.identity, parentObject);
         newInstance.transform.rotation = Quaternion.LookRotation(Vector3.up, GetSurfaceNormal(position));
 
         spawnedObjects.Add(newInstance);
